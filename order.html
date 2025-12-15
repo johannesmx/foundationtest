@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progear Hub - Order</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="images/logo.png" alt="Progear Hub Logo" />
+        </div>
+        <div class="nav-right">
+            <img src="images/australia.png" alt="Thai" class="flag" />
+        </div>
+    </header>
+
+    <main class="order-wrapper">
+        <div class="back-button">
+            <a href="shop.html">&larr; Back</a>
+        </div>
+
+        <div class="order-container">
+            <div class="order-left">
+                <div class="section-header">
+                    <h3>Shopping Cart</h3>
+                    <img src="images/cart-icon.png" alt="Cart Icon" class="cart-icon" />
+                </div>
+                <div class="cart-item">
+                    <img src="images/shirt-1.jpg" alt="Track Suit" />
+                    <div class="item-info">
+                        <p><strong>Track Suit</strong></p>
+                        <p>Purple, XL Size</p>
+                    </div>
+                    <div class="item-price">
+                        $100.00
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-right">
+                <div class="summary-box">
+                    <h3>Amount due</h3>
+                    <p class="total">$100.00</p>
+                </div>
+
+                <!-- ฟอร์มสั่งซื้อ: โพสต์ไป process_order.php -->
+               <form action="process_order.php" method="POST">
+  <label>Customer Name:</label>
+  <input type="text" name="customer_name" required>
+
+  <label>Email:</label>
+  <input type="email" name="email" required>
+
+  <label>Product:</label>
+  <input type="text" name="product_name" required>
+
+  <label>Quantity:</label>
+  <input type="number" name="quantity" min="1" required>
+
+  <label>Price (AUD):</label>
+  <input type="number" step="0.01" name="price" required>
+
+  <button type="submit">Place Order</button>
+</form>
+
+             
+            </div>
+        </div>
+    </main>
+</body>
+</html>

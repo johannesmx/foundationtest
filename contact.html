@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Progear Hub</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="images/logo.png" alt="Progear Hub Logo" />
+    </div>
+
+    <nav class="burger-nav">
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="menu-icon">&#9776;</label>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="order.html">Orders</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog / Resources</a></li>
+        <li><a href="contact.html" class="active">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <input type="text" placeholder="Search" />
+      <img src="images/australia.png" alt="Thai" class="flag" />
+      <button>Login / Sign up</button>
+      <img src="images/cart-icon.png" alt="Cart" class="cart-icon" />
+    </div>
+  </header>
+
+  <main class="contact-container">
+    <h1>Contact Us</h1>
+    <p class="contact-intro">
+      Have a question or need support? Reach out — our team is ready to assist you.
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact-form">
+        <h2>Send us a message</h2>
+
+        <!-- ฟอร์ม: โพสต์ไป process_contact.php -->
+        <form action="process_contact.php" method="post">
+          <!-- CSRF (ตัวเลือก): ถ้ามีไฟล์ csrf.php โค้ด JS ด้านล่างจะสร้าง hidden input ให้อัตโนมัติ -->
+
+          <label for="name">Your Name</label>
+          <input
+            type="text" id="name" name="name"
+            placeholder="Full Name" required minlength="2" maxlength="255" autocomplete="name"
+          />
+
+          <label for="email">Email</label>
+          <input
+            type="email" id="email" name="email"
+            placeholder="you@example.com" required maxlength="255" autocomplete="email" inputmode="email"
+          />
+
+          <label for="subject">Subject</label>
+          <input
+            type="text" id="subject" name="subject"
+            placeholder="Topic..." required maxlength="255"
+          />
+
+          <label for="message">Message</label>
+          <textarea
+            id="message" name="message" rows="5"
+            placeholder="Type your message here..." required minlength="5"
+          ></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-details">
+        <h2>Our Office</h2>
+        <p><strong>Email:</strong> support@progearhub.com</p>
+        <p><strong>Phone:</strong> +66 2 123 4567 (Mon–Fri, 9am–6pm)</p>
+        <p><strong>Head Office:</strong><br/>
+           Progear Hub Co.,Ltd<br/>
+           123 Sukhumvit Road, Bangkok 10110, Thailand
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Progear Hub co.,ltd</p>
+  </footer>
+
+  <!-- แจ้งผลลัพธ์จาก query string (success/msg) -->
+  <script>
+    (function(){
+      const p = new URLSearchParams(location.search);
+      if (p.get('success') === '1') {
+        alert('Message sent successfully!');
+      } else if (p.get('success') === '0') {
+        alert('Failed: ' + (p.get('msg') || 'Please try again'));
+      }
+    })();
+
+    // เติม CSRF token เฉพาะถ้ามีไฟล์ csrf.php (ถ้าไม่มี ระบบจะไม่เพิ่ม field และฝั่ง PHP จะไม่ตรวจ)
+    (function(){
+      fetch('csrf.php', { credentials: 'same-origin' })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(({ token }) => {
+          const f = document.querySelector('form[action="process_contact.php"]');
+          if (!f) return;
+          const hidden = document.createElement('input');
+          hidden.type = 'hidden';
+          hidden.name = 'csrf';
+          hidden.value = token;
+          f.appendChild(hidden);
+        })
+        .catch(() => { /* ไม่มี csrf.php ก็ข้ามไป */ });
+    })();
+  </script>
+</body>
+</html>
